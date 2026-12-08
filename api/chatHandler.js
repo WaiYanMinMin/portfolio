@@ -1,7 +1,7 @@
 import { SYSTEM_PROMPT } from "./knowledge.js";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = "openai/gpt-oss-20b";
+const MODEL = "openai/gpt-oss-120b";
 const MAX_HISTORY = 12;
 
 function normalizeMessages(messages) {
@@ -52,9 +52,17 @@ export async function runChat({ apiKey, messages }) {
     },
     body: JSON.stringify({
       model: MODEL,
-      temperature: 0.5,
-      max_tokens: 500,
-      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
+      temperature: 0.3,
+      max_tokens: 700,
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT },
+        {
+          role: "system",
+          content:
+            "Follow language mirroring and Markdown bullet formatting strictly. For experience/projects/skills lists, never answer in a single paragraph.",
+        },
+        ...history,
+      ],
     }),
   });
 
