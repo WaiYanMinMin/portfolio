@@ -8,6 +8,7 @@ import { SkillsSection } from "../components/SkillsSection";
 import { ProjectsSection } from "../components/ProjectsSection";
 import { ContactSection } from "../components/ContactSection";
 import { Footer } from "../components/Footer";
+import { ChatWidget } from "../components/ChatWidget";
 
 export const Home = () => {
   return (
@@ -30,6 +31,9 @@ export const Home = () => {
 
       {/* Footer */}
       <Footer />
+
+      {/* Personalized AI chatbot */}
+      <ChatWidget />
     </div>
   );
 };
